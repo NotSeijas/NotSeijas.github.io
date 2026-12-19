@@ -1,3 +1,5 @@
-# Diego Seijas · Portafolio
+# Portafolio de Diego Seijas
 
-Sitio personal estático (HTML, CSS y JS puros) para GitHub Pages.
+https://notseijas.github.io
+
+Sistemas de ventas con facturación electrónica SUNAT, automatizaciones en Python y webs para negocios. HTML y CSS sin dependencias, publicado con GitHub Pages.

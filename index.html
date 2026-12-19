@@ -1,293 +1,513 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Diego Seijas · Desarrollador Frontend</title>
-  <meta name="description" content="Portafolio de Diego Seijas (NotSeijas): desarrollador frontend con Angular, Vue y React, y sistemas full stack. Lima, Perú.">
-  <meta name="theme-color" content="#0b0d12">
-  <meta property="og:title" content="Diego Seijas · Desarrollador Frontend">
-  <meta property="og:description" content="Interfaces web, sistemas de inventario y facturación, y cobros con QR.">
-  <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236366f1'/><text x='50' y='68' font-size='56' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'>D</text></svg>">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script>
-    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
-  </script>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diego Seijas · Ingeniero de Software, Full Stack</title>
+<meta name="description" content="Portafolio de Diego Seijas Vásquez: sistemas de ventas con facturación electrónica a SUNAT, automatizaciones en Python y webs para negocios reales. Ingeniería de Software UPC, 9.º ciclo. Disponible 100 % remoto.">
+<meta name="theme-color" content="#14233a">
+<meta property="og:title" content="Diego Seijas · Ingeniero de Software, Full Stack">
+<meta property="og:description" content="Sistemas de ventas con facturación SUNAT, automatizaciones en Python y webs para negocios reales.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://notseijas.github.io/">
+<meta property="og:image" content="https://notseijas.github.io/img/sis-factura.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2314233a'/><text x='50' y='69' font-size='58' font-family='Georgia,serif' font-style='italic' text-anchor='middle' fill='%23d9a441'>D</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f5f2ec; --card: #fffdf9;
+    --ink: #17202c; --muted: #5d6573; --line: #ddd6ca;
+    --navy: #14233a; --navy-2: #1f3a5f; --gold: #9a6c12; --gold-2: #d9a441;
+    --radius: 14px; --wrap: 1120px;
+    --serif: "Instrument Serif", Georgia, serif;
+    --sans: "Inter", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: inherit; }
+  .wrap { width: min(var(--wrap), 100% - 40px); margin-inline: auto; }
+  .eyebrow { font-size: 12.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin: 0 0 14px; }
+  h1, h2, h3 { margin: 0; font-weight: 400; }
+  h2 { font-family: var(--serif); font-size: clamp(34px, 4.6vw, 52px); line-height: 1.05; letter-spacing: -.01em; }
+  h2 em, h1 em { color: var(--gold); }
+  section { padding: 96px 0; }
+  .lead { font-size: 18px; color: var(--muted); max-width: 640px; margin: 18px 0 0; }
+
+  .nav { position: sticky; top: 0; z-index: 10; background: rgba(245, 242, 236, .88); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid transparent; transition: border-color .2s; }
+  .nav.scrolled { border-bottom-color: var(--line); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 20px; }
+  .brand { font-family: var(--serif); font-size: 24px; text-decoration: none; }
+  .brand em { color: var(--gold); }
+  .nav ul { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; font-size: 14.5px; }
+  .nav ul a { text-decoration: none; color: var(--muted); }
+  .nav ul a:hover { color: var(--ink); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; font-size: 14.5px; font-weight: 600; text-decoration: none; border: 1px solid var(--ink); transition: transform .15s, background .15s, color .15s; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-dark { background: var(--ink); color: var(--paper); }
+  .btn-dark:hover { background: var(--navy-2); border-color: var(--navy-2); }
+  .btn-line { background: transparent; color: var(--ink); }
+  .btn-line:hover { background: var(--ink); color: var(--paper); }
+  .btn-sm { padding: 8px 14px; font-size: 13.5px; }
+  .btn svg { width: 16px; height: 16px; }
+
+  .hero { padding: 72px 0 72px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+  .who { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+  .who img { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid var(--card); box-shadow: 0 0 0 1px var(--line); }
+  .who b { display: block; font-size: 15.5px; }
+  .who .role { font-size: 14px; color: var(--muted); display: block; }
+  .status { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 500; color: #24663b; background: #e2efe3; padding: 3px 10px; border-radius: 999px; margin-top: 5px; }
+  .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #2f9150; }
+  .hero h1 { font-family: var(--serif); font-size: clamp(44px, 6vw, 74px); line-height: .98; letter-spacing: -.015em; }
+  .hero p { font-size: 18px; color: var(--muted); margin: 24px 0 32px; max-width: 540px; }
+  .hero p b { color: var(--ink); font-weight: 600; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  .frame { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px 8px 8px; position: relative; box-shadow: 0 30px 60px -30px rgba(20, 35, 58, .35); }
+  .frame::before { content: ""; position: absolute; top: 12px; left: 14px; width: 8px; height: 8px; border-radius: 50%; background: #e0d9cc; box-shadow: 14px 0 0 #e0d9cc, 28px 0 0 #e0d9cc; }
+  .frame img { border-radius: 8px; }
+  .hero-visual { position: relative; }
+  .hero-visual .phone { position: absolute; right: -18px; bottom: -40px; width: 27%; border-radius: 22px; border: 6px solid var(--ink); background: var(--ink); overflow: hidden; box-shadow: 0 24px 40px -18px rgba(0, 0, 0, .45); }
+  .hero-visual .phone img { aspect-ratio: 9 / 18; object-fit: cover; object-position: bottom; width: 100%; }
+  .hero .caption { font-size: 13px; color: var(--muted); margin-top: 66px; max-width: 62%; }
+
+  .facts { border-block: 1px solid var(--line); padding: 0; }
+  .facts ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); }
+  .facts li { padding: 28px 24px; border-left: 1px solid var(--line); }
+  .facts li:first-child { border-left: 0; padding-left: 0; }
+  .facts b { display: block; font-family: var(--serif); font-size: 46px; line-height: 1; font-weight: 400; margin-bottom: 6px; }
+  .facts span { font-size: 14px; color: var(--muted); }
+
+  .head { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; margin-bottom: 48px; }
+  .head .lead { margin: 0; }
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .gallery figure { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px; }
+  .gallery figure img { border-radius: 8px; }
+  .gallery figcaption { font-size: 13.5px; color: var(--muted); padding: 10px 6px 4px; }
+  .gallery figcaption b { color: var(--ink); font-weight: 600; }
+  .gallery .big { grid-column: span 2; grid-row: span 2; }
+  .note { font-size: 13px; color: var(--muted); margin-top: 14px; }
+
+  .clients { margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .client { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .client h3 { font-size: 17px; font-weight: 600; display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .tag { font-size: 11.5px; font-weight: 600; letter-spacing: .03em; color: #24663b; background: #e2efe3; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .tag.wip { color: #7a4f05; background: #f6e8c8; }
+  .client .kind { font-size: 13.5px; color: var(--gold); margin: 2px 0 10px; }
+  .client p { margin: 0; font-size: 15px; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+  .chips span { font-size: 13px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); }
+
+  .dark { background: var(--navy); color: #e9edf3; }
+  .dark .lead { color: #aeb8c7; }
+  .dark h2 em, .dark .eyebrow { color: var(--gold-2); }
+  .feature { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: start; }
+  .checks { list-style: none; margin: 28px 0 32px; padding: 0; display: grid; gap: 12px; }
+  .checks li { padding-left: 28px; position: relative; color: #d7dde7; }
+  .checks li::before { content: ""; position: absolute; left: 2px; top: 7px; width: 13px; height: 7px; border-left: 2px solid var(--gold-2); border-bottom: 2px solid var(--gold-2); transform: rotate(-45deg); }
+  .btn-gold { background: var(--gold-2); border-color: var(--gold-2); color: var(--navy); }
+  .btn-gold:hover { background: #e8b858; }
+  .terminal { background: #0c1626; border: 1px solid #263a57; border-radius: var(--radius); padding: 18px 20px; font: 13.5px/1.75 ui-monospace, "Cascadia Code", Consolas, monospace; color: #c9d4e4; overflow-x: auto; margin-top: 16px; white-space: nowrap; }
+  .terminal .p { color: var(--gold-2); }
+  .terminal .ok { color: #7fd19b; }
+  .terminal .warn { color: #f2b35e; }
+  .vouchers { border-radius: var(--radius); border: 1px solid #263a57; }
+  .stack-line { font-size: 13.5px; color: #8f9bb0; margin-top: 14px; }
+
+  .sites { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 22px; }
+  .site { text-decoration: none; display: block; }
+  .site .shot { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--card); aspect-ratio: 16 / 10; }
+  .site .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .5s ease; }
+  .site:hover .shot img { transform: scale(1.035); }
+  .site h3 { font-size: 16px; font-weight: 600; margin-top: 14px; }
+  .site small { display: block; font-size: 13.5px; color: var(--gold); margin-top: 1px; }
+  .site p { margin: 4px 0 0; font-size: 14.5px; color: var(--muted); }
+
+  .timeline { border-top: 1px solid var(--line); }
+  .job { display: grid; grid-template-columns: 220px 1fr; gap: 32px; padding: 28px 0; border-bottom: 1px solid var(--line); }
+  .job .when { font-size: 14px; color: var(--muted); }
+  .job h3 { font-size: 19px; font-weight: 600; }
+  .job h3 span { color: var(--gold); font-weight: 500; }
+  .job p { margin: 8px 0 0; color: var(--muted); max-width: 760px; }
+
+  .grid3 { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 40px; }
+  .skills { margin: 0; }
+  .skills dt { font-size: 12.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); margin-top: 16px; }
+  .skills dt:first-child { margin-top: 0; }
+  .skills dd { margin: 3px 0 0; }
+  .plain { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+  .plain b { display: block; font-weight: 600; }
+  .plain span { color: var(--muted); font-size: 15px; }
+  h3.col { font-family: var(--serif); font-size: 30px; margin-bottom: 18px; }
+
+  .contact { text-align: center; padding: 110px 0; border-top: 1px solid var(--line); }
+  .contact h2 { font-size: clamp(42px, 6vw, 70px); }
+  .contact .lead { margin-inline: auto; }
+  .contact .actions { justify-content: center; margin-top: 32px; }
+  footer { font-size: 13px; color: var(--muted); padding: 26px 0 40px; border-top: 1px solid var(--line); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  .hero .wrap > *, .feature > *, .head > *, .grid3 > *, .gallery > *, .sites > * { min-width: 0; }
+
+  .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+  .js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+  @media (max-width: 960px) {
+    .nav ul { display: none; }
+    .hero .wrap, .feature, .head, .grid3 { grid-template-columns: 1fr; }
+    .hero .wrap { gap: 40px; }
+    .hero-visual { margin-right: 18px; }
+    .hero .caption { max-width: 60%; }
+    .facts ul { grid-template-columns: repeat(2, 1fr); }
+    .facts li { padding: 24px 18px; }
+    .facts li:nth-child(odd) { border-left: 0; padding-left: 0; }
+    .facts li:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .sites { grid-template-columns: repeat(2, 1fr); }
+    .gallery { grid-template-columns: 1fr 1fr; }
+    .job { grid-template-columns: 1fr; gap: 6px; }
+    section { padding: 72px 0; }
+  }
+  @media (max-width: 600px) {
+    .sites, .gallery { grid-template-columns: 1fr; }
+    .gallery .big { grid-column: auto; grid-row: auto; }
+    .facts b { font-size: 36px; }
+    .hero { padding-top: 40px; }
+    .hero p { font-size: 17px; }
+    .lead { font-size: 17px; }
+  }
+</style>
 </head>
 <body>
-  <div class="glow glow-a" aria-hidden="true"></div>
-  <div class="glow glow-b" aria-hidden="true"></div>
 
-  <header class="nav" id="nav">
-    <a href="#inicio" class="brand" aria-label="Inicio"><span class="brand-mark">D</span><span class="brand-name">Diego Seijas</span></a>
-    <nav class="links" id="links" aria-label="Principal">
-      <a href="#sobre-mi">Sobre mí</a>
-      <a href="#experiencia">Experiencia</a>
-      <a href="#proyectos">Proyectos</a>
-      <a href="#stack">Stack</a>
-      <a href="#contacto">Contacto</a>
-    </nav>
-    <div class="nav-actions">
-      <button class="icon-btn" id="theme" aria-label="Cambiar tema" title="Cambiar tema">
-        <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-        <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-      </button>
-      <button class="icon-btn menu-btn" id="menu" aria-label="Abrir menú" aria-expanded="false">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#inicio">Diego <em>Seijas</em></a>
+    <ul>
+      <li><a href="#sistemas">Sistemas</a></li>
+      <li><a href="#conciliador">Automatización</a></li>
+      <li><a href="#webs">Webs</a></li>
+      <li><a href="#experiencia">Experiencia</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <a class="btn btn-dark btn-sm" href="Diego_Seijas_CV.pdf" download>Descargar CV</a>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <div class="who">
+        <picture><source srcset="img/foto.webp" type="image/webp"><img src="img/foto.jpg" alt="Foto de Diego Seijas" width="60" height="60"></picture>
+        <div>
+          <b>Diego Seijas Vásquez</b>
+          <span class="role">Ingeniero de Software · Full Stack</span>
+          <span class="status">Disponible · 100 % remoto</span>
+        </div>
+      </div>
+      <h1>Construyo sistemas que los negocios <em>usan todos los días.</em></h1>
+      <p>Desarrollo sistemas de ventas con <b>facturación electrónica a SUNAT</b>, automatizaciones en Python y webs que venden. Estudio Ingeniería de Software en la UPC (9.º ciclo) y trabajo de forma remota desde Pucallpa, Perú.</p>
+      <div class="actions">
+        <a class="btn btn-dark" href="#sistemas">Ver mi trabajo</a>
+        <a class="btn btn-line" href="https://github.com/NotSeijas" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          GitHub
+        </a>
+        <a class="btn btn-line" href="https://www.linkedin.com/in/diego-antonio-seijas-vasquez-a798a9303/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
     </div>
-  </header>
-
-  <main>
-    <!-- HERO -->
-    <section class="hero" id="inicio">
-      <div class="wrap hero-grid">
-        <div class="hero-copy reveal">
-          <p class="eyebrow"><span class="dot"></span> Disponible para nuevos proyectos</p>
-          <h1>Hola, soy <span class="grad">Diego Seijas</span>.<br>Desarrollador Frontend que también entrega sistemas completos.</h1>
-          <p class="lead">Estudiante de Ingeniería de Software (9.º ciclo, UPC) con más de un año construyendo interfaces web con Angular, Vue y React, y APIs con NestJS, .NET y Prisma. Vivo en Lima, Perú.</p>
-          <div class="cta">
-            <a class="btn primary" href="#proyectos">Ver proyectos
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-            <a class="btn ghost" href="Diego_Seijas_CV.pdf" download>
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
-              Descargar CV
-            </a>
-          </div>
-          <ul class="stats">
-            <li><strong data-count="10000" data-suffix="+">0</strong><span>unidades controladas con el sistema de inventario en 4 meses</span></li>
-            <li><strong data-count="40" data-suffix="+">0</strong><span>campañas gestionadas en Meta Ads</span></li>
-            <li><strong data-count="7000" data-suffix="+">0</strong><span>seguidores logrados desde cero</span></li>
-          </ul>
+    <div>
+      <div class="hero-visual">
+        <div class="frame">
+          <picture><source srcset="img/sis-factura.webp" type="image/webp"><img src="img/sis-factura.jpg" alt="Pantalla de venta del sistema: carrito, datos del cliente con RUC y botón para cobrar y emitir factura" width="1400" height="875"></picture>
         </div>
-
-        <div class="hero-card reveal" aria-hidden="true">
-          <div class="term">
-            <div class="term-bar"><i></i><i></i><i></i><span>notseijas.ts</span></div>
-<pre><code><span class="c">// quién soy, en código</span>
-<span class="k">const</span> <span class="v">diego</span> = {
-  <span class="p">rol</span>: <span class="s">"Frontend Developer"</span>,
-  <span class="p">ciudad</span>: <span class="s">"Lima, Perú"</span>,
-  <span class="p">front</span>: [<span class="s">"Angular"</span>, <span class="s">"Vue"</span>, <span class="s">"React"</span>],
-  <span class="p">back</span>: [<span class="s">"NestJS"</span>, <span class="s">".NET"</span>, <span class="s">"Prisma"</span>],
-  <span class="p">estudia</span>: <span class="s">"Ing. de Software · UPC"</span>,
-  <span class="p">disponible</span>: <span class="k">true</span>,
-};<span class="cursor"></span></code></pre>
-          </div>
+        <div class="phone">
+          <picture><source srcset="img/sis-movil.webp" type="image/webp"><img src="img/sis-movil.jpg" alt="Cobro desde el celular: total, tipo de comprobante y forma de pago Yape" width="520" height="1125"></picture>
         </div>
       </div>
-    </section>
-
-    <!-- SOBRE MI -->
-    <section id="sobre-mi" class="section">
-      <div class="wrap about">
-        <div class="section-head reveal">
-          <p class="kicker">Sobre mí</p>
-          <h2>Interfaces cuidadas y sistemas que el negocio sí usa.</h2>
-        </div>
-        <div class="about-body reveal">
-          <p>Soy <strong>Desarrollador Frontend</strong> y estudiante de <strong>Ingeniería de Software en la UPC</strong> (9.º ciclo). Construyo interfaces responsivas con HTML, CSS, JavaScript, Angular y Vue.js, consumo APIs REST y despliego en Vercel y GitHub Pages.</p>
-          <p>Además de la interfaz, he diseñado sistemas completos: inventario y facturación, y una API de cobros con pagos por QR (Yape) confirmados por webhook. Soy analítico, organizado y me gusta cuidar los detalles.</p>
-          <div class="pills">
-            <span>Análisis y resolución de problemas</span>
-            <span>Atención al detalle</span>
-            <span>Proactividad</span>
-            <span>Trabajo en equipo (Scrum)</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- EXPERIENCIA -->
-    <section id="experiencia" class="section">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <p class="kicker">Experiencia</p>
-          <h2>Dónde he trabajado.</h2>
-        </div>
-        <ol class="timeline">
-          <li class="reveal">
-            <span class="when">09/2025 – actualidad</span>
-            <div class="tl-body">
-              <h3>Desarrollador Web y de Sistemas</h3>
-              <p class="org">Tilín FL · Corporación Plop</p>
-              <ul>
-                <li>Sitio web corporativo con hero animado, catálogo de productos, botón flotante de WhatsApp y diseño responsive.</li>
-                <li>Sistema interno de inventario, ventas y facturación: stock, asignación de mercadería por vendedor, cierre diario con aprobación y reportes en Excel.</li>
-                <li>Control de entradas y salidas en una operación de más de 10 000 unidades vendidas en 4 meses.</li>
-                <li>Más de 40 campañas en Meta Ads: de 0 a +7 000 seguidores, con costo por conversación entre S/0.77 y S/1.47.</li>
-              </ul>
-            </div>
-          </li>
-          <li class="reveal">
-            <span class="when">2026 – actualidad</span>
-            <div class="tl-body">
-              <h3>Desarrollador Full-Stack · Sistema de cobros</h3>
-              <p class="org">Estaciones de servicio (grifos) · Pucallpa</p>
-              <ul>
-                <li>API REST con NestJS, Prisma y PostgreSQL para una red de cinco estaciones, con pagos por QR dinámico (Yape) confirmados por webhook.</li>
-                <li>Aplicación de punto de venta offline-first y módulo de cuadre por turno contra el totalizador del surtidor.</li>
-              </ul>
-            </div>
-          </li>
-          <li class="reveal">
-            <span class="when">06/2026 – actualidad</span>
-            <div class="tl-body">
-              <h3>Asesoría administrativa y servicios digitales</h3>
-              <p class="org">Multiservicios Seijas E.I.R.L.</p>
-              <ul>
-                <li>Organización de procesos y documentación interna.</li>
-                <li>Campañas en Meta Ads para negocios clientes, como la tienda de mascotas Pet Love.</li>
-              </ul>
-            </div>
-          </li>
-          <li class="reveal">
-            <span class="when">08/2024 – 02/2025</span>
-            <div class="tl-body">
-              <h3>Desarrollador Web · Freelance</h3>
-              <p class="org">Lima</p>
-              <ul>
-                <li>Interfaces en Angular que consumen APIs REST hechas con .NET Core y Entity Framework.</li>
-                <li>Sitios responsivos para marcas locales (Coffrut, Sinsonte), publicados en GitHub Pages.</li>
-                <li>Mantenimiento de aplicaciones, documentación de código y reportes de avance.</li>
-              </ul>
-            </div>
-          </li>
-          <li class="reveal">
-            <span class="when">08/2024 – 02/2025</span>
-            <div class="tl-body">
-              <h3>Soporte técnico y desarrollo web</h3>
-              <p class="org">Juan Pablo II · Pucallpa</p>
-              <ul>
-                <li>Frontend del portal de servicios médicos con Vue.js, integrado a una API REST en Express.js.</li>
-                <li>Autenticación con JWT, gestión de usuarios y soporte técnico remoto.</li>
-              </ul>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- PROYECTOS -->
-    <section id="proyectos" class="section">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <p class="kicker">Proyectos</p>
-          <h2>Lo que he construido.</h2>
-        </div>
-
-        <div class="cards">
-          <article class="card reveal">
-            <div class="card-top">
-              <span class="tag">Sistema web</span>
-              <span class="status ok"><i></i>En uso</span>
-            </div>
-            <h3>Tilín FL</h3>
-            <p>Sitio corporativo y sistema interno de inventario, ventas y facturación electrónica para Corporación Plop. Incluye cierre diario con aprobación, reportes en Excel y copias de seguridad.</p>
-            <ul class="chips"><li>Next.js</li><li>Prisma</li><li>NextAuth</li><li>Nubefact</li></ul>
-          </article>
-
-          <article class="card reveal">
-            <div class="card-top">
-              <span class="tag">Backend · Pagos</span>
-              <span class="status ok"><i></i>En uso</span>
-            </div>
-            <h3>Sistema de cobros para grifos</h3>
-            <p>API REST para una red de cinco estaciones de servicio en Pucallpa, con pagos por QR dinámico (Yape) confirmados por webhook, POS offline-first y cuadre por turno.</p>
-            <ul class="chips"><li>NestJS</li><li>Prisma</li><li>PostgreSQL</li><li>Webhooks</li></ul>
-          </article>
-
-          <article class="card reveal">
-            <div class="card-top">
-              <span class="tag">IoT · Backend</span>
-              <span class="status wip"><i></i>En desarrollo</span>
-            </div>
-            <h3>MachineGuard</h3>
-            <p>Plataforma de monitoreo de maquinaria industrial con IoT, hecha en equipo para el curso de IoT de la UPC. Me encargo del procesamiento en el borde (edge) y de la trazabilidad y calidad de los datos.</p>
-            <ul class="chips"><li>Edge API</li><li>Core API</li><li>IoT</li><li>Trazabilidad</li></ul>
-          </article>
-
-          <article class="card reveal">
-            <div class="card-top">
-              <span class="tag">Sitios web</span>
-              <span class="status ok"><i></i>Publicados</span>
-            </div>
-            <h3>Sitios para marcas locales</h3>
-            <p>Sitios responsivos para marcas como Coffrut y Sinsonte, desplegados en GitHub Pages, además del portal médico en Vue.js para Juan Pablo II.</p>
-            <ul class="chips"><li>Angular</li><li>Vue.js</li><li>HTML/CSS</li><li>GitHub Pages</li></ul>
-          </article>
-
-          <article class="card card-more reveal">
-            <div>
-              <h3>Y más en GitHub</h3>
-              <p>Otros repositorios, prácticas y experimentos.</p>
-            </div>
-            <a class="btn ghost" href="https://github.com/NotSeijas?tab=repositories" target="_blank" rel="noopener">Ver repositorios</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- STACK -->
-    <section id="stack" class="section">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <p class="kicker">Tecnologías</p>
-          <h2>Herramientas con las que trabajo.</h2>
-        </div>
-        <div class="stack reveal">
-          <div class="stack-col">
-            <h3>Frontend</h3>
-            <ul><li>HTML5 · CSS3</li><li>JavaScript · TypeScript</li><li>Angular · Vue.js · React</li><li>Diseño responsive · Figma</li></ul>
-          </div>
-          <div class="stack-col">
-            <h3>Backend</h3>
-            <ul><li>.NET Core · Express · NestJS</li><li>APIs REST · JWT · Webhooks</li><li>PostgreSQL · Prisma</li></ul>
-          </div>
-          <div class="stack-col">
-            <h3>Despliegue</h3>
-            <ul><li>Git · GitHub</li><li>Docker</li><li>Vercel</li><li>GitHub Pages</li></ul>
-          </div>
-          <div class="stack-col">
-            <h3>Certificaciones</h3>
-            <ul><li>React Web Dev · freeCodeCamp</li><li>Git y GitHub Profesional · Platzi</li><li>Fundamentos de Scrum · CertiProf</li><li>Google Cloud Digital Leader</li><li>Microsoft Azure Data Fundamentals</li></ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACTO -->
-    <section id="contacto" class="section">
-      <div class="wrap">
-        <div class="contact reveal">
-          <p class="kicker">Contacto</p>
-          <h2>¿Trabajamos juntos?</h2>
-          <p>Estoy abierto a prácticas, trabajo freelance y colaboraciones. Escríbeme y respondo pronto.</p>
-          <div class="cta center">
-            <a class="btn primary" href="mailto:diegoseijascorp@gmail.com">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-              diegoseijascorp@gmail.com
-            </a>
-            <a class="btn ghost" href="https://www.linkedin.com/in/Diego-Antonio-Seijas-V%C3%A1squez" target="_blank" rel="noopener">LinkedIn</a>
-            <a class="btn ghost" href="https://github.com/NotSeijas" target="_blank" rel="noopener">GitHub</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-<footer class="footer">
-    <div class="wrap">
-      <span>© <span id="year"></span> Diego Seijas</span>
-      <span>Hecho a mano con HTML, CSS y JS · Lima, Perú</span>
+      <p class="caption">Sistema de ventas con facturación electrónica, en computadora y celular. Capturas con datos de demostración.</p>
     </div>
-  </footer>
+  </div>
+</header>
 
-  <script src="script.js"></script>
+<section class="facts" aria-label="En cifras">
+  <div class="wrap">
+    <ul>
+      <li><b>5</b><span>sistemas para negocios con facturación SUNAT</span></li>
+      <li><b>10+</b><span>webs publicadas para clientes reales</span></li>
+      <li><b>10 000+</b><span>unidades vendidas registradas en un sistema en 4 meses</span></li>
+      <li><b>9.º</b><span>ciclo de Ingeniería de Software, UPC</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="sistemas">
+  <div class="wrap">
+    <div class="head reveal">
+      <div>
+        <p class="eyebrow">Sistemas en producción</p>
+        <h2>Ventas, inventario y <em>facturación electrónica</em>, de punta a punta.</h2>
+      </div>
+      <p class="lead">Los diseño, programo, despliego y mantengo yo: base de datos, backend, interfaz y la conexión con SUNAT vía Nubefact. Cada uno se adapta a cómo trabaja el negocio: por vendedora, por kilo o metro, o de la mesa a la cocina y a caja.</p>
+    </div>
+
+    <div class="gallery reveal">
+      <figure class="big">
+        <picture><source srcset="img/sis-resumen.webp" type="image/webp"><img src="img/sis-resumen.jpg" alt="Resumen de ventas y ganancias del período, con lo cobrado, el costo y la ganancia" loading="lazy" width="1400" height="875"></picture>
+        <figcaption><b>Resumen y ganancias.</b> Cuánto se vendió, cuánto costó y cuánto queda, con exportación a Excel.</figcaption>
+      </figure>
+      <figure>
+        <picture><source srcset="img/sis-carrito.webp" type="image/webp"><img src="img/sis-carrito.jpg" alt="Nueva venta con productos por unidad, kilo y metro" loading="lazy" width="1400" height="875"></picture>
+        <figcaption><b>Venta rápida</b> por unidad, kilo, metro o galón.</figcaption>
+      </figure>
+      <figure>
+        <picture><source srcset="img/sis-comprobantes.webp" type="image/webp"><img src="img/sis-comprobantes.jpg" alt="Lista de boletas y facturas aceptadas por SUNAT" loading="lazy" width="1400" height="875"></picture>
+        <figcaption><b>Comprobantes</b> aceptados por SUNAT.</figcaption>
+      </figure>
+      <figure>
+        <picture><source srcset="img/sis-productos.webp" type="image/webp"><img src="img/sis-productos.jpg" alt="Catálogo de productos con precio, costo, ganancia y stock" loading="lazy" width="1400" height="875"></picture>
+        <figcaption><b>Productos</b> con costo, ganancia y stock.</figcaption>
+      </figure>
+      <figure>
+        <picture><source srcset="img/sis-grafico.webp" type="image/webp"><img src="img/sis-grafico.jpg" alt="Gráfico de ventas por día y ranking de lo más vendido" loading="lazy" width="1400" height="875"></picture>
+        <figcaption><b>Reportes</b> por día, forma de pago y lo más vendido.</figcaption>
+      </figure>
+      <figure>
+        <picture><source srcset="img/sis-factura.webp" type="image/webp"><img src="img/sis-factura.jpg" alt="Emisión de factura con consulta de RUC" loading="lazy" width="1400" height="875"></picture>
+        <figcaption><b>Factura con RUC</b> consultado al momento.</figcaption>
+      </figure>
+    </div>
+    <p class="note">Las capturas son de una demostración con datos ficticios, para no mostrar información de mis clientes.</p>
+
+    <div class="clients">
+      <article class="client reveal">
+        <h3>Tilín FL Mascotas <span class="tag">En uso</span></h3>
+        <p class="kind">Distribuidora veterinaria</p>
+        <p>Stock por vendedora, traspasos entre vendedoras, guías de remisión, cierre diario con aprobación y comisiones automáticas.</p>
+      </article>
+      <article class="client reveal">
+        <h3>Multiservicios Ttica's <span class="tag">En uso</span></h3>
+        <p class="kind">Ferretería</p>
+        <p>Venta por unidad, kilo, metro o galón; cotizaciones, ganancia del día y reportes en Excel.</p>
+      </article>
+      <article class="client reveal">
+        <h3>Angelo Construcciones <span class="tag">En uso</span></h3>
+        <p class="kind">Techos metálicos</p>
+        <p>Ventas y comprobantes reales enviados a SUNAT, junto a su web con cotizador de techos.</p>
+      </article>
+      <article class="client reveal">
+        <h3>Pollos Broaster Willón <span class="tag">En uso</span></h3>
+        <p class="kind">Pollería</p>
+        <p>El mozo toma el pedido desde el celular, pasa a cocina y luego a caja; cobro con Yape, Plin o POS.</p>
+      </article>
+      <article class="client reveal">
+        <h3>Tienda Comercial Aurorita <span class="tag wip">En implementación</span></h3>
+        <p class="kind">Abarrotes</p>
+        <p>Almacén y tienda separados, lotes con fecha de vencimiento y kárdex de movimientos.</p>
+      </article>
+    </div>
+
+    <div class="chips reveal" aria-label="Tecnologías de los sistemas">
+      <span>Next.js</span><span>TypeScript</span><span>React</span><span>PostgreSQL (Neon)</span><span>Prisma</span><span>Nubefact · SUNAT</span><span>Vercel</span><span>Tareas programadas (cron)</span><span>Exportación a Excel</span>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="conciliador">
+  <div class="wrap feature">
+    <div class="reveal">
+      <p class="eyebrow">Automatización · Python</p>
+      <h2>Conciliador de <em>pagos</em></h2>
+      <p class="lead">Revisar a mano las capturas de Yape, Plin y transferencias y cruzarlas con las facturas es una tarea diaria en muchos negocios y estudios contables. Este proyecto la automatiza.</p>
+      <ul class="checks">
+        <li>Lee vouchers en imagen o PDF con OCR local, o con IA (Claude) y salida JSON validada.</li>
+        <li>Cruza cada pago con su factura o boleta SUNAT (XML UBL) por monto, fecha y nombre.</li>
+        <li>Detecta vouchers reenviados, pagos en dos partes y pagos sin comprobante.</li>
+        <li>Guarda todo en SQL (SQLite, MySQL o PostgreSQL), genera el reporte en Excel y avisa por correo o webhook.</li>
+        <li>36 pruebas automatizadas que corren en GitHub Actions en cada cambio.</li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn-gold" href="https://github.com/NotSeijas/conciliador-pagos" target="_blank" rel="noopener">Ver el código en GitHub</a>
+      </div>
+      <p class="stack-line">Python · RapidOCR · PyMuPDF · SQLAlchemy · RapidFuzz · openpyxl · pytest</p>
+    </div>
+    <div class="reveal">
+      <picture><source srcset="img/conciliador-vouchers.webp" type="image/webp"><img class="vouchers" src="img/conciliador-vouchers.jpg" alt="Cinco vouchers de ejemplo de Yape, BBVA, Plin y depósito" loading="lazy" width="1260" height="420"></picture>
+      <div class="terminal" role="img" aria-label="Salida del comando de demostración: 10 vouchers leídos, 5 conciliados, 1 por revisar, 1 sin comprobante, 3 por cobrar, 1 repetido y 1 ilegible">
+        <div><span class="p">$</span> python -m conciliador demo</div>
+        <div>Vouchers leídos: 10 | ya vistos: 0 | con error: 0</div>
+        <div><span class="ok">Conciliados: 5</span> | por revisar: 1 | pagos sin comprobante: 1</div>
+        <div>por cobrar: 3 | <span class="warn">vouchers repetidos: 1</span> | ilegibles: 1</div>
+        <div>Reporte: salida/reporte-demo.xlsx</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="webs">
+  <div class="wrap">
+    <div class="head reveal">
+      <div>
+        <p class="eyebrow">Webs publicadas</p>
+        <h2>Webs para negocios <em>reales</em>, con dominio propio.</h2>
+      </div>
+      <p class="lead">Diseño, desarrollo, dominio y SEO técnico. Cuando hace falta, un panel para que el cliente actualice su contenido o reciba citas y pedidos.</p>
+    </div>
+    <div class="sites">
+      <a class="site reveal" href="https://odontologiayenmar.com" target="_blank" rel="noopener">
+        <div class="shot"><picture><source srcset="img/web-yenmar.webp" type="image/webp"><img src="img/web-yenmar.jpg" alt="Web del Centro Odontológico Yenmar" loading="lazy" width="960" height="600"></picture></div>
+        <h3>Centro Odontológico Yenmar</h3><small>odontologiayenmar.com</small>
+        <p>Citas en línea y panel por doctor con Firebase.</p>
+      </a>
+      <a class="site reveal" href="https://angeloconstrucciones.com" target="_blank" rel="noopener">
+        <div class="shot"><picture><source srcset="img/web-angelo.webp" type="image/webp"><img src="img/web-angelo.jpg" alt="Web de Angelo Construcciones" loading="lazy" width="960" height="600"></picture></div>
+        <h3>Angelo Construcciones</h3><small>angeloconstrucciones.com</small>
+        <p>Cotizador de techos metálicos y obras en mapa.</p>
+      </a>
+      <a class="site reveal" href="https://michaelsernakam.com" target="_blank" rel="noopener">
+        <div class="shot"><picture><source srcset="img/web-sernakam.webp" type="image/webp"><img src="img/web-sernakam.jpg" alt="Web del arquitecto Michael Serna Kam" loading="lazy" width="960" height="600"></picture></div>
+        <h3>Michael Serna Kam, arquitecto</h3><small>michaelsernakam.com</small>
+        <p>Portafolio de obras con panel para que él mismo las actualice.</p>
+      </a>
+      <a class="site reveal" href="https://panaderiajps.com" target="_blank" rel="noopener">
+        <div class="shot"><picture><source srcset="img/web-jps.webp" type="image/webp"><img src="img/web-jps.jpg" alt="Web de la panadería JPS Market" loading="lazy" width="960" height="600"></picture></div>
+        <h3>JPS Market</h3><small>panaderiajps.com</small>
+        <p>Panadería con pedidos para recojo y panel de productos.</p>
+      </a>
+      <a class="site reveal" href="https://pgfsconsultores.com" target="_blank" rel="noopener">
+        <div class="shot"><picture><source srcset="img/web-pgfs.webp" type="image/webp"><img src="img/web-pgfs.jpg" alt="Web de PGFS Consultores" loading="lazy" width="960" height="600"></picture></div>
+        <h3>PGFS Consultores</h3><small>pgfsconsultores.com</small>
+        <p>Consultora ambiental y forestal, en español e inglés.</p>
+      </a>
+      <a class="site reveal" href="https://impulsoagencia.pe" target="_blank" rel="noopener">
+        <div class="shot"><picture><source srcset="img/web-impulso.webp" type="image/webp"><img src="img/web-impulso.jpg" alt="Web de IMpulso Agencia" loading="lazy" width="960" height="600"></picture></div>
+        <h3>IMpulso Agencia</h3><small>impulsoagencia.pe</small>
+        <p>Agencia de marketing digital.</p>
+      </a>
+      <a class="site reveal" href="https://willon-web.vercel.app" target="_blank" rel="noopener">
+        <div class="shot"><picture><source srcset="img/web-willon.webp" type="image/webp"><img src="img/web-willon.jpg" alt="Web de Pollos Broaster Willón" loading="lazy" width="960" height="600"></picture></div>
+        <h3>Pollos Broaster Willón</h3><small>willon-web.vercel.app</small>
+        <p>Web y carta digital con código QR para las mesas.</p>
+      </a>
+      <a class="site reveal" href="https://draugustodurand.com" target="_blank" rel="noopener">
+        <div class="shot"><picture><source srcset="img/web-tilin.webp" type="image/webp"><img src="img/web-tilin.jpg" alt="Tienda en línea de Tilín FL" loading="lazy" width="960" height="600"></picture></div>
+        <h3>Tilín FL</h3><small>draugustodurand.com</small>
+        <p>Tienda en línea de la marca, con catálogo y pedidos.</p>
+      </a>
+      <a class="site reveal" href="https://anclawebs.com" target="_blank" rel="noopener">
+        <div class="shot"><picture><source srcset="img/web-ancla.webp" type="image/webp"><img src="img/web-ancla.jpg" alt="Web de Ancla Webs" loading="lazy" width="960" height="600"></picture></div>
+        <h3>Ancla Webs</h3><small>anclawebs.com</small>
+        <p>Mi marca: webs y sistemas para negocios.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="experiencia" style="padding-top: 24px">
+  <div class="wrap">
+    <div class="head reveal">
+      <div>
+        <p class="eyebrow">Experiencia</p>
+        <h2>Dónde he <em>trabajado</em>.</h2>
+      </div>
+    </div>
+    <div class="timeline">
+      <article class="job reveal">
+        <div class="when">08/2026 – actualidad<br>Remoto</div>
+        <div>
+          <h3>Fundador y Desarrollador Full Stack <span>· Ancla Webs</span></h3>
+          <p>Sistemas de ventas con facturación SUNAT y webs a medida para negocios, desde levantar el requerimiento hasta el despliegue y el soporte. También mejoré la interfaz de RutaNova, un SaaS de envíos (React y Hono sobre Cloudflare Workers).</p>
+        </div>
+      </article>
+      <article class="job reveal">
+        <div class="when">09/2025 – 09/2026<br>Locación de servicios</div>
+        <div>
+          <h3>Desarrollador Full Stack <span>· Corporación Plop Perú (Tilín FL)</span></h3>
+          <p>Diseñé, desarrollé y puse en producción el sistema interno de ventas, inventario y facturación electrónica que usan a diario la administración y el equipo de vendedoras: stock por vendedora, cierre diario, comisiones, tareas programadas y despliegue continuo en Vercel. Más de 10 000 unidades vendidas registradas en 4 meses.</p>
+        </div>
+      </article>
+      <article class="job reveal">
+        <div class="when">08/2024 – 02/2025</div>
+        <div>
+          <h3>Desarrollador Web y Soporte Técnico <span>· Freelance</span></h3>
+          <p>Portal de servicios médicos para la Clínica Juan Pablo II (Pucallpa), gestión de usuarios y soporte técnico remoto; webs para marcas locales.</p>
+        </div>
+      </article>
+      <article class="job reveal">
+        <div class="when">05/2025 – 08/2025</div>
+        <div>
+          <h3>Encargado de Logística y Almacén <span>· Multiservicios Seijas</span></h3>
+          <p>Control de inventario, compras y reportes: el proceso que hoy llevo a los sistemas que desarrollo.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top: 24px">
+  <div class="wrap grid3">
+    <div class="reveal">
+      <h3 class="col">Habilidades</h3>
+      <dl class="skills">
+        <dt>Lenguajes</dt><dd>TypeScript, JavaScript, Python, Java, SQL</dd>
+        <dt>Frontend</dt><dd>React, Next.js, Vue, Tailwind CSS</dd>
+        <dt>Backend</dt><dd>Node.js, Next.js, Spring Boot, Flask, Hono, APIs REST</dd>
+        <dt>Datos</dt><dd>PostgreSQL, Prisma, SQLite, Firebase, Cloudflare D1</dd>
+        <dt>Cloud</dt><dd>Vercel, Cloudflare Workers, GitHub Actions, dominios y DNS</dd>
+        <dt>Integraciones</dt><dd>Nubefact (SUNAT), consulta DNI/RUC, Meta Ads, Search Console</dd>
+        <dt>Prácticas</dt><dd>Scrum, DDD, C4, desarrollo asistido con IA (Claude Code, Codex)</dd>
+      </dl>
+    </div>
+    <div class="reveal">
+      <h3 class="col">Educación</h3>
+      <ul class="plain">
+        <li><b>Ingeniería de Software</b><span>Universidad Peruana de Ciencias Aplicadas (UPC) · 9.º ciclo</span></li>
+        <li><b>MachineGuard</b><span>Proyecto IoT de monitoreo de maquinaria en equipo de 7 (Scrum): API de borde en Python y servicio central en Spring Boot con DDD.</span></li>
+      </ul>
+    </div>
+    <div class="reveal">
+      <h3 class="col">Certificaciones</h3>
+      <ul class="plain">
+        <li><b>Fundamentos de Scrum</b><span>CertiProf</span></li>
+        <li><b>Introduction to Data Analytics</b><span>Meta · Coursera</span></li>
+        <li><b>Google Cloud</b><span>6 insignias en IA generativa: agentes, apps de IA y Agent Assist (2026)</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="wrap reveal">
+    <p class="eyebrow">Contacto</p>
+    <h2>¿Construimos algo <em>juntos</em>?</h2>
+    <p class="lead">Busco un puesto de desarrollador de software 100 % remoto.</p>
+    <div class="actions">
+      <a class="btn btn-dark" href="mailto:diegoseijascorp@gmail.com">diegoseijascorp@gmail.com</a>
+      <a class="btn btn-line" href="https://www.linkedin.com/in/diego-antonio-seijas-vasquez-a798a9303/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-line" href="Diego_Seijas_CV.pdf" download>Descargar CV</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Diego Seijas Vásquez · Pucallpa, Perú</span>
+    <a href="https://github.com/NotSeijas" target="_blank" rel="noopener">github.com/NotSeijas</a>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), { passive: true });
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -6% 0px' });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+</script>
 </body>
 </html>
