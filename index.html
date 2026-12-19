@@ -93,6 +93,17 @@
   .gallery .big { grid-column: span 2; grid-row: span 2; }
   .note { font-size: 13px; color: var(--muted); margin-top: 14px; }
 
+  .case { margin-top: 64px; padding-top: 48px; border-top: 1px solid var(--line); }
+  .case-head { max-width: 760px; margin-bottom: 28px; }
+  .case-head h3 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.08; margin: 6px 0 14px; letter-spacing: -.01em; }
+  .case-head p:last-child { color: var(--muted); font-size: 16.5px; margin: 0; }
+  .case figure { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px; }
+  .case figure img { border-radius: 8px; width: 100%; height: auto; display: block; }
+  .case figcaption { font-size: 13.5px; color: var(--muted); padding: 10px 6px 4px; }
+  .case figcaption b { color: var(--ink); font-weight: 600; }
+  .case-desk { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .case-phones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 16px; }
+  .case-desk > *, .case-phones > * { min-width: 0; }
   .clients { margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
   .client { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
   .client h3 { font-size: 17px; font-weight: 600; display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
@@ -170,6 +181,8 @@
     .facts li:nth-child(n+3) { border-top: 1px solid var(--line); }
     .sites { grid-template-columns: repeat(2, 1fr); }
     .gallery { grid-template-columns: 1fr 1fr; }
+    .case-desk { grid-template-columns: 1fr; }
+    .case-phones { grid-template-columns: 1fr 1fr; }
     .job { grid-template-columns: 1fr; gap: 6px; }
     section { padding: 72px 0; }
   }
@@ -283,6 +296,43 @@
       </figure>
     </div>
     <p class="note">Las capturas son de una demostración con datos ficticios, para no mostrar información de mis clientes.</p>
+
+    <div class="case reveal">
+      <div class="case-head">
+        <p class="eyebrow">Caso · Tilín FL Mascotas</p>
+        <h3>Un sistema para administrar a un equipo de vendedoras en la calle.</h3>
+        <p>Cada vendedora vende desde su celular con su propio stock. La administradora revisa y aprueba el día, emite boletas y facturas a SUNAT, reparte stock y ve en vivo qué está haciendo cada una. Lleva más de 10 000 unidades vendidas registradas en 4 meses.</p>
+      </div>
+      <div class="case-desk">
+      <figure>
+        <picture><source srcset="img/tilin-revision.webp" type="image/webp"><img src="img/tilin-revision.jpg" alt="Revisión diaria de ventas con gráfico de 14 días y el detalle de cada venta por vendedora" loading="lazy" width="1400" height="875"></picture>
+        <figcaption><b>Revisión diaria.</b> La administradora corrige y aprueba las ventas de cada vendedora.</figcaption>
+      </figure>
+      <figure>
+        <picture><source srcset="img/tilin-supervision.webp" type="image/webp"><img src="img/tilin-supervision.jpg" alt="Panel de supervisión en vivo con lo que hace cada vendedora y su cronología del día" loading="lazy" width="1400" height="875"></picture>
+        <figcaption><b>Supervisión en vivo.</b> Quién está conectada, qué está haciendo y cuánto tarda cada venta.</figcaption>
+      </figure>
+      </div>
+      <div class="case-phones">
+      <figure>
+        <picture><source srcset="img/tilin-hoy.webp" type="image/webp"><img src="img/tilin-hoy.jpg" alt="Pantalla de inicio de la vendedora en el celular con su stock y sus comisiones" loading="lazy" width="520" height="1125"></picture>
+        <figcaption><b>Inicio</b> con stock y comisiones.</figcaption>
+      </figure>
+      <figure>
+        <picture><source srcset="img/tilin-venta.webp" type="image/webp"><img src="img/tilin-venta.jpg" alt="Registro de una venta en el celular con precio mayorista y método de pago" loading="lazy" width="520" height="1125"></picture>
+        <figcaption><b>Venta</b> con precio mayorista.</figcaption>
+      </figure>
+      <figure>
+        <picture><source srcset="img/tilin-stock.webp" type="image/webp"><img src="img/tilin-stock.jpg" alt="Stock propio de la vendedora por producto" loading="lazy" width="520" height="1125"></picture>
+        <figcaption><b>Mi stock</b> por producto.</figcaption>
+      </figure>
+      <figure>
+        <picture><source srcset="img/tilin-envio.webp" type="image/webp"><img src="img/tilin-envio.jpg" alt="Formulario para enviar stock a otra vendedora" loading="lazy" width="520" height="1125"></picture>
+        <figcaption><b>Traspasos</b> entre vendedoras.</figcaption>
+      </figure>
+      </div>
+      <p class="note">Capturas de la versión de demostración del sistema, con datos de prueba.</p>
+    </div>
 
     <div class="clients">
       <article class="client reveal">
